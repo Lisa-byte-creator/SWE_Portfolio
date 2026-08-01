@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Building HuntHub — Lisa Elsie Mukakati</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="wrap navbar-inner">
+        <span class="nav-name">Lisa Elsie Mukakati</span>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index.html#projects">Works</a>
+          <a href="index.html#blog">Insights</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="about-section">
+      <div class="wrap" style="max-width: 720px;">
+        <span class="section-label">Notes</span>
+        <h1 style="font-size: 2.2rem; font-weight: 400; margin-bottom: 10px;">Building HuntHub: my job application tracker</h1>
+        <p class="blog-meta" style="display:block; margin-bottom: 40px;">1 Aug 2026 · 4 min read</p>
+
+       <h2>Why i built this</h2>
+
+       <p>I am currently job hunting for a junior software developer role, 
+        and if you've done this before, you know the chaos, email threads, sticky notes
+         and half-remembered company names. 
+         I'd lose track of who I had applied to, when I applied, whether I had heard back,
+          or if I had even followed up. It was not just annoying, it meant I was probably 
+          missing opportunities simply from disorganization and not lack of effort.
+
+So I built HuntHub, a simple, focused tool to log every application in one place, that is the 
+company, role, date applied, status (applied, interview, rejected, offer), 
+ and notes, so I could actually see my job search at a glance instead of holding 
+ it all in my head.</p>
+
+ <h2>The problem it solved</h2>
+
+ <p>Before HuntHub, my job search lived in three different places at once: a Notes app, my email inbox
+     and my memory. I could not answer basic questions like "how many places have I actually applied to this month?"
+     or "did I ever hear back from that company?" without scrolling back through messages.
+
+HuntHub fixes that by giving me one place to log every application and see it summarized instantly at a glance,
+ I can see my Total, Applied, Interview, Rejected, and Offer counts, so I know exactly where I stand instead of guessing.
+  Adding a new application takes seconds: company name, role, date, an optional job link, and notes. No more digging 
+  through email to remember details.</p>
+
+  <h2>What I learned</h2>
+
+  <ul>
+    <li><strong>React + Supabase, not a hand-built backend.</strong> I deliberately chose Supabase over writing my own server and database 
+    from scratch. I wanted to focus on getting the core functionality 
+    right, that is the UI, the data flow, the actual user experience, rather than getting stuck deep in backend infrastructure
+     before I would even proven the idea worked.
+    </li>
+
+  <li><strong>Security is not optional, even on personal projects.</strong> Partway through, I realized I had accidentally committed my Supabase API 
+keys straight into my GitHub repo which was publicly visible. I had to learn the difference between a publishable
+ key, which is safe to expose in frontend code, and a secret key, which should never leave your server. I rotated the 
+ exposed keys, removed .env from version control, and made sure both my local environment and my Vercel deployment were 
+ using fresh, properly scoped keys. It was a good reminder that .gitignore needs to be right before your first commit, 
+ not after.
+Deployment has more moving parts than local dev. Getting it running on my machine was one thing. Realizing my live Vercel
+ deployment was still running on old keys, separate from my local .env, taught me that environment variables are not automatically 
+ shared between local and production. Each environment needs to be checked on its own.
+
+ </li>
+
+</ul>
+
+      </div>
+    </section>
+  </body>
+</html>
